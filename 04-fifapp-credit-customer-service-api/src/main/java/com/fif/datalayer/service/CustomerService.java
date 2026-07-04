@@ -1,0 +1,42 @@
+package com.fif.datalayer.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.fif.datalayer.entity.Customer;
+
+@Service
+public class CustomerService {
+
+    private final List<Customer> customerStorage = List.of(
+            Customer.builder()
+                    .id(1L)
+                    .fullName("Steven")
+                    .identityNumber("3320071908040001")
+                    .phoneNumber("085876904333")
+                    .build(),
+            Customer.builder()
+                    .id(2L)
+                    .fullName("Andy")
+                    .identityNumber("3320071908040002")
+                    .phoneNumber("085876904111")
+                    .build(),
+            Customer.builder()
+                    .id(3L)
+                    .fullName("Risjad")
+                    .identityNumber("3320071908040003")
+                    .phoneNumber("085876904222")
+                    .build());
+
+    public Customer getCustomerById(Long id) {
+        return customerStorage.stream()
+                .filter(user -> id.equals(user.getId()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Ga Ada Bos!"));
+    }
+
+    public List<Customer> getAllCustomer() {
+        return customerStorage;
+    }
+}
